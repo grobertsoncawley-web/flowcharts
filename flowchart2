@@ -1,0 +1,73 @@
+flowchart TD
+    A[Inbound Request Received] --> B{How Received?}
+    B -->|press@autismsociety.org| C[Salesforce Case Created]
+    B -->|Phone Call| C
+    B -->|Forwarded Email| C
+
+    C --> D{Is this a Media Request?}
+
+    D -->|No| E[I & R Team Handles]
+    E --> E1[Send Pre-Approved Statement]
+    E1 --> Z[Close Salesforce Case]
+
+    D -->|Yes| F[Share with Marketing]
+    F --> G{Request Type}
+
+    %% Comment / Written Q&A
+    G -->|Comment / Q&A| H{National Outlet?}
+    H -->|No| H1[Send to Affiliate]
+    H1 --> Z
+    H -->|Yes| H2[Marketing + SME Draft Response]
+    H2 --> H3[CEO Approval]
+    H3 --> H4[Marketing Sends Response]
+    H4 --> Z
+
+    %% Live Interview
+    G -->|Live Interview| I{Participate?}
+    I -->|No| Z
+    I -->|Yes| I1[Coordinate Interview]
+    I1 --> I2[CEO is Default Interviewee]
+    I2 --> I3[Marketing + SME Draft Talking Points]
+    I3 --> Z
+
+    %% Op-Ed Request
+    G -->|Op-Ed Request| J{Participate?}
+    J -->|No| Z
+    J -->|Yes| J1[Confirm Details]
+    J1 --> J2[Marketing + SME Draft Op-Ed]
+    J2 --> J3[Send to Outlet / Publish]
+    J3 --> Z
+
+    %% Movies / Scripts
+    G -->|Movies / Scripts| K[Share with Media Team]
+    K --> K1{Aligned with ASA Goals?}
+    K1 -->|No| K2[Send Approved Decline Email]
+    K2 --> Z
+    K1 -->|Yes| K3[Identify Staff]
+    K3 --> K4[Scope Feasibility & Workload]
+    K4 --> K5{Accept Offer?}
+    K5 -->|No| Z
+    K5 -->|Yes| K6[Craft Talking Points]
+    K6 --> Z
+
+    %% Partnerships
+    G -->|Partnership Request| L[Marketing Reviews Item]
+    L --> L1{Endorse / Support?}
+    L1 -->|No| Z
+    L1 -->|Yes| Z
+
+    %% Podcast
+    G -->|Podcast Request| M[Marketing Reviews Podcast]
+    M --> M1{Participate?}
+    M1 -->|No| Z
+    M1 -->|Yes| M2[Work with SME]
+    M2 --> M3[Develop Talking Points]
+    M3 --> Z
+
+    %% ASA-Initiated
+    A -->|ASA Press Release| N[Marketing Shares with Media List]
+    A -->|ASA Developed Op-Ed| O[Draft with SME]
+    O --> O1[CEO Approval]
+    O1 --> O2[Shop to Publications]
+
+    Z[Notify I & R Team\nClose Case]
